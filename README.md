@@ -1,40 +1,65 @@
-# cookin-up
+# Cookin' Up: Options API
 
-This template should help get you started developing with Vue 3 in Vite.
+Aplicação que sugere receitas a partir dos ingredientes que você já tem em casa. Você monta sua lista e o app mostra as receitas que dá para fazer com ela.
 
-## Recommended IDE Setup
+Este projeto de estudo usa a **Options API** do Vue 3. A mesma aplicação também foi feita com a **Composition API**: [Cookin-up-composition-api](https://github.com/gus7avoh/Cookin-up-composition-api).
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+## Funcionalidades
 
-## Type Support for `.vue` Imports in TS
+- Seleção de ingredientes agrupados por categoria
+- Lista de ingredientes atualizada em tempo real
+- Busca das receitas em que **todos** os ingredientes estão na sua lista
+- Volta para editar a lista sem perder a seleção, com `KeepAlive`
+- Mensagem própria quando nenhuma receita é encontrada
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
+## Tecnologias
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
+- Vue 3 (Options API)
+- TypeScript
+- Vite
 
-1. Disable the built-in TypeScript Extension
-    1) Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-    2) Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
+## Como executar
 
-## Customize configuration
+Pré-requisito: Node.js 18 ou superior.
 
-See [Vite Configuration Reference](https://vitejs.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
+git clone https://github.com/gus7avoh/Cookin-up-option-api.git
+cd Cookin-up-option-api
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Abra o endereço exibido no terminal. É preciso ter internet, porque categorias e receitas são carregadas de arquivos JSON públicos.
 
-```sh
-npm run build
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run type-check` | Verifica os tipos |
+| `npm run build` | Verifica os tipos e gera a versão final em `dist/` |
+| `npm run preview` | Serve localmente a versão gerada |
+
+## Estrutura
+
+```text
+src/
+├── components/   # telas e componentes visuais
+├── http/         # busca de categorias e receitas
+├── interfaces/   # tipos ICategoria e IReceita
+├── operacoes/    # comparação entre listas de ingredientes
+└── assets/       # estilos globais e imagens
 ```
+
+## O que pratiquei
+
+- Options API com `data`, `methods` e o hook `created`
+- Comunicação entre componentes com `props` e eventos (`emit`)
+- Tipagem de props e de respostas HTTP com TypeScript
+- Troca de telas com renderização condicional e `KeepAlive`
+
+## Créditos
+
+Os dados de categorias e receitas vêm de um [gist público de antonio-evaldo](https://gist.github.com/antonio-evaldo/002ad55e1cf01ef3fc6ee4feb9152964).
+
+## Autor
+
+**Gustavo Henrique Alves Maciel** · [GitHub](https://github.com/gus7avoh) · [LinkedIn](https://www.linkedin.com/in/gustavoham/)
